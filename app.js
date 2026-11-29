@@ -9,6 +9,9 @@ const status = document.querySelector('#status')
 const editor = document.querySelector('#editor')
 const form = document.querySelector('#book-form')
 const formError = document.querySelector('#form-error')
+const readingSummary = document.querySelector('#reading-summary')
+const readingStart = Date.parse(readingSummary.querySelector('time').dateTime)
+const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 })
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
 let books = []
@@ -72,11 +75,46 @@ function bookCard(book) {
   return card
 }
 
+function readingStats(catalog, today) {
+  let total = 0
+  let read = 0
+  for (const book of catalog) {
+    total += book.pages
+    read += book.read
+  }
+
+  const remaining = total - read
+  // Compare calendar dates in UTC so daylight saving cannot change the day count.
+  const calendarDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
+  const days = Math.max(0, (calendarDate - readingStart) / 86_400_000 + 1)
+  const pace = days ? read / days : 0
+  const daysLeft = remaining === 0 ? 0 : pace > 0 ? Math.ceil(remaining / pace) : null
+
+  return { total, read, remaining, days, pace, daysLeft }
+}
+
+function renderReadingSummary() {
+  const { total, read, remaining, days, pace, daysLeft } = readingStats(books, new Date())
+  const values = {
+    'total-pages': numberFormat.format(total),
+    'pages-read': numberFormat.format(read),
+    'pages-remaining': numberFormat.format(remaining),
+    'reading-days': numberFormat.format(days),
+    'pages-per-day': days ? numberFormat.format(pace) : 'Starts November 27',
+    'days-left': daysLeft === null ? 'No reading pace yet' : numberFormat.format(daysLeft),
+  }
+  for (const [id, value] of Object.entries(values)) {
+    document.getElementById(id).textContent = value
+  }
+}
+
 function render() {
   adminActions.hidden = !admin.checked
   add.disabled = !loaded || books.length >= 9999
   download.disabled = !loaded
+  readingSummary.hidden = !loaded || !admin.checked
   if (!loaded) return
+  if (admin.checked) renderReadingSummary()
 
   const query = search.value.trim().toLowerCase()
   const isbnQuery = query.replace(/[\s-]/g, '')
@@ -204,6 +242,9 @@ admin.addEventListener('change', render)
 add.addEventListener('click', () => openEditor())
 download.addEventListener('click', downloadBooks)
 render()
+window.addEventListener('focus', () => {
+  if (loaded && admin.checked) renderReadingSummary()
+})
 
 function showCatalog(result) {
   if (!Array.isArray(result) || !result.every(book =>

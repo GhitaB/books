@@ -26,6 +26,18 @@
         <button id="add">Add book</button>
       </div>
     </div>
+    <section id="reading-summary" aria-labelledby="reading-heading" hidden>
+      <h2 id="reading-heading">Reading progress</h2>
+      <p>Started <time datetime="2026-11-27">November 27, 2026</time></p>
+      <dl class="reading-stats">
+        <div><dt>Total pages</dt><dd id="total-pages"></dd></div>
+        <div><dt>Pages read</dt><dd id="pages-read"></dd></div>
+        <div><dt>Pages remaining</dt><dd id="pages-remaining"></dd></div>
+        <div><dt>Days since start</dt><dd id="reading-days"></dd></div>
+        <div><dt>Pages per day</dt><dd id="pages-per-day"></dd></div>
+        <div><dt>Estimated days left</dt><dd id="days-left"></dd></div>
+      </dl>
+    </section>
     <label for="search">Search books</label>
     <input id="search" type="search" placeholder="Title, original title, author, ISBN, or ID">
     <div id="local-catalog" hidden>

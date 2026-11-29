@@ -23,6 +23,23 @@ header { background: #fff; border-bottom: 1px solid var(--border); }
 main { padding-block: 2.5rem; }
 h1 { margin: 0; font: 500 clamp(2.5rem, 6vw, 4rem)/1.05 Georgia, serif; }
 #count { margin: .6rem 0 1.5rem; color: var(--muted); }
+#reading-summary {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: #fff;
+}
+#reading-heading { margin: 0; font: bold 1.35rem Georgia, serif; }
+#reading-summary > p { margin: .25rem 0 1rem; color: var(--muted); }
+.reading-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .75rem 1rem;
+  margin: 0;
+}
+.reading-stats dt { color: var(--muted); font-size: .875rem; }
+.reading-stats dd { margin: .15rem 0 0; font-weight: 700; }
 label { font-weight: 600; }
 input:not([type="checkbox"]), button { font: inherit; border-radius: .45rem; }
 input:not([type="checkbox"]) {
