@@ -3,24 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Library</title>
+  <title>Books</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="./style.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
   <header>
     <div class="shell topbar">
-      <span class="brand">My Library</span>
+      <h1 class="brand">Books</h1>
       <label class="mode"><input type="checkbox" id="admin"> Admin mode</label>
     </div>
   </header>
 
   <main class="shell">
     <div class="heading">
-      <div>
-        <h1>Bookshelf</h1>
-        <p id="count" aria-live="polite"></p>
-      </div>
+      <p id="count" aria-live="polite"></p>
       <div class="actions" id="admin-actions" hidden>
         <button id="download" class="secondary">Download JSON</button>
         <button id="add">Add book</button>
