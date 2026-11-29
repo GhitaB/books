@@ -47,7 +47,7 @@ function bookCard(book) {
   progress.setAttribute('aria-label', 'Reading progress')
   details.append(element('h2', book.title))
   if (book.original_title) {
-    details.append(element('p', `Original title: ${book.original_title}`, 'metadata'))
+    details.append(element('p', `(${book.original_title})`, 'metadata'))
   }
   details.append(
     element('p', book.author),
