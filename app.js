@@ -35,7 +35,7 @@ function bookCard(book) {
   image.loading = 'lazy'
   image.addEventListener('error', () => image.remove(), { once: true })
   image.src = './images/' + encodeURIComponent(book.image)
-  cover.append(element('span', 'No cover'), image)
+  cover.append(image, element('span', 'No cover'))
 
   const details = element('div', undefined, 'details')
   const updated = new Date(book.updated)
