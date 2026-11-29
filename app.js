@@ -40,8 +40,11 @@ function bookCard(book) {
   progress.max = book.pages
   progress.value = book.read
   progress.setAttribute('aria-label', 'Reading progress')
+  details.append(element('h2', book.title))
+  if (book.original_title) {
+    details.append(element('p', `Original title: ${book.original_title}`, 'metadata'))
+  }
   details.append(
-    element('h2', book.title),
     element('p', book.author),
     element('p', `${book.read} of ${book.pages} pages read`),
     progress,
@@ -78,7 +81,7 @@ function render() {
   const query = search.value.trim().toLowerCase()
   const isbnQuery = query.replace(/[\s-]/g, '')
   const matches = books.filter(book => {
-    const fields = [book.title, book.author, book.isbn, formatId(book.id)]
+    const fields = [book.title, book.original_title ?? '', book.author, book.isbn, formatId(book.id)]
     return fields.some(field => field.toLowerCase().includes(query)) ||
       (isbnQuery && book.isbn.toLowerCase().replace(/[\s-]/g, '').includes(isbnQuery))
   })
@@ -138,8 +141,8 @@ function openEditor(book) {
   let nextId = 1
   while (usedIds.has(nextId)) nextId++
   const fields = book ?? { id: nextId, title: '', author: '', pages: '', read: 0, isbn: '' }
-  for (const name of ['id', 'title', 'author', 'pages', 'read', 'isbn']) {
-    form.elements[name].value = fields[name]
+  for (const name of ['id', 'title', 'original_title', 'author', 'pages', 'read', 'isbn']) {
+    form.elements[name].value = fields[name] ?? ''
   }
   document.querySelector('#editor-title').textContent = book ? 'Edit book' : 'Add book'
   formError.textContent = ''
@@ -161,6 +164,7 @@ form.addEventListener('submit', event => {
   const fields = new FormData(form)
   const id = form.elements.id.valueAsNumber
   const title = fields.get('title').trim()
+  const originalTitle = fields.get('original_title').trim()
   const author = fields.get('author').trim()
   const pages = form.elements.pages.valueAsNumber
   const read = form.elements.read.valueAsNumber
@@ -179,7 +183,7 @@ form.addEventListener('submit', event => {
     return
   }
   const book = {
-    id, title, author, pages, read,
+    id, title, original_title: originalTitle, author, pages, read,
     updated: new Date().toISOString(),
     image: `${formatId(id)}.png`,
     isbn: fields.get('isbn').trim(),
@@ -204,6 +208,7 @@ render()
 function showCatalog(result) {
   if (!Array.isArray(result) || !result.every(book =>
     book && Number.isInteger(book.id) && book.id >= 1 && book.id <= 9999 &&
+    (!Object.hasOwn(book, 'original_title') || typeof book.original_title === 'string') &&
     ['title', 'author', 'isbn', 'image', 'updated'].every(field => typeof book[field] === 'string') &&
     Number.isSafeInteger(book.pages) && book.pages >= 1 &&
     Number.isSafeInteger(book.read) && book.read >= 0 && book.read <= book.pages
