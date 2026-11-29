@@ -61,10 +61,9 @@ button.secondary { background: var(--surface); color: var(--plum); border-color:
 button.delete { background: var(--surface); color: #862d2b; border-color: var(--border); }
 :focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; }
-.card { display: flex; flex-direction: column; min-width: 0; border-bottom: 1px solid var(--border); }
+.card { display: flex; flex-direction: column; min-width: 0; padding: 1rem 1rem 0; background: #fff; border-bottom: 1px solid var(--border); }
 .cover { display: grid; place-items: center; height: 12rem; color: var(--muted); }
 .cover img { display: block; max-width: 100%; max-height: 12rem; object-fit: contain; }
-.cover img + span { display: none; }
 .details { display: flex; flex-direction: column; flex: 1; padding: 1rem 0; overflow-wrap: anywhere; }
 .details h2 { margin: 0; color: var(--plum); font: bold 1.3rem/1.25 Georgia, serif; }
 .details p { margin: .25rem 0; }

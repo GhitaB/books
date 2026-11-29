@@ -33,9 +33,11 @@ function bookCard(book) {
   const image = element('img')
   image.alt = `Cover of ${book.title}`
   image.loading = 'lazy'
-  image.addEventListener('error', () => image.remove(), { once: true })
+  image.addEventListener('error', () => {
+    image.replaceWith(element('span', 'No cover'))
+  }, { once: true })
+  cover.append(image)
   image.src = './images/' + encodeURIComponent(book.image)
-  cover.append(image, element('span', 'No cover'))
 
   const details = element('div', undefined, 'details')
   const updated = new Date(book.updated)
