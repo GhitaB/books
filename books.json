@@ -1,13 +1,38 @@
 [
   {
-    "id": 1,
+    "id": 2,
     "title": "Mărturii pentru biserică – vol. 1",
-    "original_title":	"Testimonies for the Church, vol. 1",
+    "original_title": "Testimonies for the Church, vol. 1",
     "author": "Ellen G. White",
     "pages": 616,
-    "read": 70,
-    "updated": "2026-11-29T18:57:14.704Z",
-    "image": "0001.png",
+    "read": 77,
+    "read_before_start": 0,
+    "updated": "2026-12-01T08:13:01.117Z",
+    "image": "0002.png",
     "isbn": "9789731013831"
+  },
+  {
+    "id": 3,
+    "title": "Why We Eat (Too Much)",
+    "original_title": "Why We Eat (Too Much)",
+    "author": "Dr Andrew Jenkinson",
+    "pages": 368,
+    "read": 0,
+    "read_before_start": 0,
+    "updated": "2026-12-01T08:13:06.061Z",
+    "image": "0003.png",
+    "isbn": "9780241400531"
+  },
+  {
+    "id": 1,
+    "title": "Biblia EDC 100",
+    "original_title": "Ediția Centenară - Dumitru Cornilescu",
+    "author": "Various",
+    "pages": 1226,
+    "read": 334,
+    "read_before_start": 330,
+    "updated": "2026-12-01T08:12:37.165Z",
+    "image": "0001.png",
+    "isbn": "9786068279916"
   }
 ]
