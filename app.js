@@ -80,16 +80,18 @@ function bookCard(book) {
 function readingStats(catalog, today) {
   let total = 0
   let read = 0
+  let readSinceStart = 0
   for (const book of catalog) {
     total += book.pages
     read += book.read
+    readSinceStart += book.read - (book.read_before_start ?? 0)
   }
 
   const remaining = total - read
   // Compare calendar dates in UTC so daylight saving cannot change the day count.
   const calendarDate = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())
   const days = Math.max(0, (calendarDate - readingStart) / 86_400_000 + 1)
-  const pace = days ? read / days : 0
+  const pace = days ? readSinceStart / days : 0
   const daysLeft = remaining === 0 ? 0 : pace > 0 ? Math.ceil(remaining / pace) : null
 
   return { total, read, remaining, days, pace, daysLeft }
@@ -184,6 +186,7 @@ function openEditor(book) {
   for (const name of ['id', 'title', 'original_title', 'author', 'pages', 'read', 'isbn']) {
     form.elements[name].value = fields[name] ?? ''
   }
+  form.elements.read_before_start.value = fields.read_before_start ?? 0
   document.querySelector('#editor-title').textContent = book ? 'Edit book' : 'Add book'
   formError.textContent = ''
   updateCoverName()
@@ -208,6 +211,8 @@ form.addEventListener('submit', event => {
   const author = fields.get('author').trim()
   const pages = form.elements.pages.valueAsNumber
   const read = form.elements.read.valueAsNumber
+  const baseline = form.elements.read_before_start
+  const readBeforeStart = baseline.value === '' ? 0 : baseline.valueAsNumber
   if (!title || !author) {
     formError.textContent = 'Enter a title and author.'
     return
@@ -217,6 +222,11 @@ form.addEventListener('submit', event => {
     form.elements.read.focus()
     return
   }
+  if (!Number.isSafeInteger(readBeforeStart) || readBeforeStart < 0 || readBeforeStart > read) {
+    formError.textContent = 'Pages read before November 27 must be between zero and your current pages read.'
+    baseline.focus()
+    return
+  }
   if (books.some(book => book.id === id && book.id !== editingId)) {
     formError.textContent = 'That book ID is already in use.'
     form.elements.id.focus()
@@ -224,6 +234,7 @@ form.addEventListener('submit', event => {
   }
   const book = {
     id, title, original_title: originalTitle, author, pages, read,
+    read_before_start: readBeforeStart,
     updated: new Date().toISOString(),
     image: `${formatId(id)}.png`,
     isbn: fields.get('isbn').trim(),
@@ -254,7 +265,10 @@ function showCatalog(result) {
     (!Object.hasOwn(book, 'original_title') || typeof book.original_title === 'string') &&
     ['title', 'author', 'isbn', 'image', 'updated'].every(field => typeof book[field] === 'string') &&
     Number.isSafeInteger(book.pages) && book.pages >= 1 &&
-    Number.isSafeInteger(book.read) && book.read >= 0 && book.read <= book.pages
+    Number.isSafeInteger(book.read) && book.read >= 0 && book.read <= book.pages &&
+    (!Object.hasOwn(book, 'read_before_start') ||
+      (Number.isSafeInteger(book.read_before_start) &&
+        book.read_before_start >= 0 && book.read_before_start <= book.read))
   ) || new Set(result.map(book => book.id)).size !== result.length) {
     throw new Error('Expected a JSON array of books with valid fields and unique IDs.')
   }
